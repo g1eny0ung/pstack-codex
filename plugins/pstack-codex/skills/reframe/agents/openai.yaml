@@ -1,0 +1,6 @@
+interface:
+  display_name: "Reframe"
+  short_description: "Find the technical terms for what you are building"
+  default_prompt: "Use $reframe to find the technical terms for what I am building and rewrite my description using them."
+policy:
+  allow_implicit_invocation: false

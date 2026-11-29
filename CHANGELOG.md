@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `$reframe` finds the technical terms for what you're building, verifies its sources, and rewrites your description. Find it through `$poteto-help`.
+
 ## [0.9.1] - 2026-11-18
 
 ### Fixed

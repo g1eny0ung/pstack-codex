@@ -34,6 +34,7 @@ You can also invoke a focused skill directly:
 | Goal | Example prompt |
 |---|---|
 | Find the right workflow | `$poteto-help Which skill should I use for this task?` |
+| Find the technical terms for an idea | `$reframe Find the terms for what I'm building and rewrite my description using them.` |
 | Understand code | `$how Explain how this request moves through the codebase.` |
 | Compare designs | `$architect Compare plausible designs for this module.` |
 | Review a change | `$interrogate Review this diff; report findings without changing code.` |

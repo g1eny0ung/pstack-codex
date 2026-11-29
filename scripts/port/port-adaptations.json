@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "upstream_commit": "93b916d4a1e806507e22f4716b352fa91f2b227e",
+  "upstream_commit": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
   "files": [
     {
       "source": "cursor-team-kit/LICENSE",
@@ -54,7 +54,7 @@
           "reason": "Use explicit invocation and the established native GPT configurations and final-effort judge criterion."
         },
         {
-          "old": "3. Pick the runners from the `arena runners` line in `~/.cursor/rules/pstack-models.mdc`, by default `claude-fable-5-2-high`, `claude-opus-5-5-high-fast`, and `gemini-4-carbon-high`. An `auto` or `inherit-parent` entry is the parent model, so omit `model` and spawn `generalPurpose`. If the Task tool rejects a slug, use the nearest valid slug of the same family or drop the seat, keep at least two runners, and say so. Families go by prefix, and the longest match wins: `claude-fable-*`, `claude-*`, and `gemini-*`, after dropping a leading `cursor-`. Any other slug's family is its text before the first hyphen. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each subagent's reasoning level per the Subagents section of the **poteto-mode** skill.\n",
+          "old": "3. Pick the runners from the `arena runners` line in `~/.cursor/rules/pstack-models.mdc`, by default `claude-fable-5-2-high`, `claude-opus-5-5-high-fast`, and `gemini-4-neon-xhigh`. An `auto` or `inherit-parent` entry is the parent model, so omit `model` and spawn `generalPurpose`. If the Task tool rejects a slug, use the nearest valid slug of the same family or drop the seat, keep at least two runners, and say so. Families go by prefix, and the longest match wins: `claude-fable-*`, `claude-*`, and `gemini-*`, after dropping a leading `cursor-`. Any other slug's family is its text before the first hyphen. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each subagent's reasoning level per the Subagents section of the **poteto-mode** skill.\n",
           "new": "3. Pick the runners from `arena_runners` in the Codex model configuration, by default two on `gpt-6.2-astra`, one with `reasoning_effort: xhigh` and one with `reasoning_effort: high`. For `auto` or `inherit-parent`, omit both `model` and `reasoning_effort`. If the native subagent tool rejects a configuration, use the nearest supported effort at or below `xhigh` for the same GPT model or drop the seat and say so. If dropping seats leaves fewer than two runners, add runners until there are two. Use a remaining runner's configuration, or omit both fields when none remains, and say so. Never retry a rejected configuration or a model the tool excludes. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each subagent's reasoning level per the Subagents section of the **poteto-mode** skill.\n",
           "count": 1,
           "kind": "host",
@@ -68,14 +68,14 @@
           "reason": "Use explicit invocation and the established native GPT configurations and final-effort judge criterion."
         },
         {
-          "old": "After all Phase B candidates complete, spawn one readonly judge from the `arena cross-judge pool` line in `~/.cursor/rules/pstack-models.mdc`, by default `claude-opus-5-5-high-fast`, `gemini-4-carbon-high`. The judge is never from the parent's vendor, and Fable counts as Claude for that check, so use the first entry from another vendor. An `auto` or `inherit-parent` entry is the parent model. If you do not know the parent's model, use the first real slug and say that the vendor check did not run. If the Task tool rejects a slug, use the nearest valid slug of the same family, then the next such entry, or skip the judge, and say so. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base.\n",
+          "old": "After all Phase B candidates complete, spawn one readonly judge from the `arena cross-judge pool` line in `~/.cursor/rules/pstack-models.mdc`, by default `claude-opus-5-5-high-fast`, `gemini-4-neon-xhigh`. The judge is never from the parent's vendor, and Fable counts as Claude for that check, so use the first entry from another vendor. An `auto` or `inherit-parent` entry is the parent model. If you do not know the parent's model, use the first real slug and say that the vendor check did not run. If the Task tool rejects a slug, use the nearest valid slug of the same family, then the next such entry, or skip the judge, and say so. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base.\n",
           "new": "After all Phase B candidates complete, spawn one read-only judge in an independent context from `arena_cross_judge_pool`. The defaults are GPT-6.2 Astra at `xhigh` and `high`. Prefer a model different from the parent's when known, then a different effort on the same model. Keep pool order among equally suitable entries. The judge can use the same configuration as the parent. Try explicit entries before `auto` or `inherit-parent`. Follow the [subagent fallback rules](../poteto-mode/SKILL.md#subagents), trying the next pool entry if needed. If no judge can start, report that Phase C did not run. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base.\n",
           "count": 1,
           "kind": "host",
           "reason": "Use explicit invocation and the established native GPT configurations and final-effort judge criterion."
         }
       ],
-      "source_sha256": "04f79ee8239251bc0c8a9e92f895ebe7bff42e785a5f6ef8ed2dc34dae18e85d"
+      "source_sha256": "24366948a9546dcb7dfc15a5cf7a4571edd917a8c1efef060b458a0fad608053"
     },
     {
       "source": "pstack/skills/benchmark-checklist/SKILL.md",
@@ -889,9 +889,16 @@
           "old": "A role set to `auto` or `inherit-parent` runs on the chat's model, which saves tokens when the chat runs on a cheaper model.",
           "new": "A role set to `auto` or `inherit-parent` lets the host choose its model and effort. To control cost per role, set a cheaper available model explicitly.",
           "count": 1
+        },
+        {
+          "old": "[`/reframe`](../reframe/SKILL.md)",
+          "new": "[`$reframe`](../reframe/SKILL.md)",
+          "count": 1,
+          "kind": "host",
+          "reason": "Use Codex skill invocation syntax."
         }
       ],
-      "source_sha256": "d6d72057e5cdfa5cebeec88ee50d1ebf8f46f2e64788f5580968a73a16aba08d"
+      "source_sha256": "ea4b36ba83fa7027b9637ad7d926d9a62b4b630a4525304245ae66e1d44c8713"
     },
     {
       "source": "pstack/skills/poteto-help/references/prompting.md",
@@ -1185,7 +1192,7 @@
           "reason": "Translate the streamlined routing, authorization and subagent rules to native Codex tools and supported GPT configurations."
         },
         {
-          "old": "- Code, prose, and judgment: `claude-opus-5-5-xhigh-fast`.\n- Trivial mechanical edits: `claude-opus-5-5-high-fast`.\n- Diverse review and design panels: one runner each on `claude-fable-5-2-high`, `claude-opus-5-5-high-fast`, and `gemini-4-carbon-high`.\n",
+          "old": "- Code, prose, and judgment: `claude-opus-5-5-xhigh-fast`.\n- Trivial mechanical edits: `claude-opus-5-5-high-fast`.\n- Diverse review and design panels: one runner each on `claude-fable-5-2-high`, `claude-opus-5-5-high-fast`, and `gemini-4-neon-xhigh`.\n",
           "new": "- Code: `gpt-6.2-astra` with `high` effort. Prose and judgment: `gpt-6.2-sol` with `xhigh` effort.\n- Trivial mechanical edits: `gpt-6.2-astra` with `high` effort.\n- Diverse review and design panels: two runners on `gpt-6.2-astra`, one with `xhigh` effort and one with `high` effort.\n",
           "count": 1,
           "kind": "host",
@@ -1199,7 +1206,7 @@
           "reason": "Translate the streamlined routing, authorization and subagent rules to native Codex tools and supported GPT configurations."
         },
         {
-          "old": "**Match the model to the job.** Start from the role's line or default, keep its family, and set the level the job needs. The `/setup-pstack` budget sets each role's starting level. Panel seats keep their listed level. Raise any other role one step, up to xhigh, for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. No role runs above xhigh. Opus 5.5 always runs its `-fast` slug. Verification always runs on the `swarm workers` model, `claude-opus-5-5-high-fast` by default. A Gemini seat never runs above `gemini-4-carbon-high`, its top slug. If the Task tool rejects a slug, never pass it again. Fall back to the role's line or default, then the calling skill's fallback, then the closest valid slug of the same family, then omit `model`. Say so.\n\nYou own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on another vendor's model.\n",
+          "old": "**Match the model to the job.** Start from the role's line or default, keep its family, and set the level the job needs. The `/setup-pstack` budget sets each role's starting level. Panel seats keep their listed level. Raise any other role one step, up to xhigh, for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. No role runs above xhigh. Opus 5.5 always runs its `-fast` slug. Verification always runs on the `swarm workers` model, `claude-opus-5-5-high-fast` by default. A Gemini seat runs at `gemini-4-neon-xhigh` unless its line names another level. If the Task tool rejects a slug, never pass it again. Fall back to the role's line or default, then the calling skill's fallback, then the closest valid slug of the same family, then omit `model`. Say so.\n\nYou own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on another vendor's model.\n",
           "new": "You own every subagent's work. Review the diff and write your own summary. For a second opinion, send the same prompt to an independent agent. Prefer a different model or reasoning effort.\n",
           "count": 1,
           "kind": "host",
@@ -1220,7 +1227,7 @@
           "reason": "Translate the streamlined routing, authorization and subagent rules to native Codex tools and supported GPT configurations."
         }
       ],
-      "source_sha256": "67fd2c54fd25ebfae1e46db62c4b2e54f806a7ea9dfb6c83922de37e9b9635ea"
+      "source_sha256": "7aa026dc1fad7db0ea1ff39171e6b768ee99d03a7f46d0b9cd38973511251d81"
     },
     {
       "source": "pstack/skills/poteto-mode/playbooks/authoring-a-skill.md",
@@ -2495,9 +2502,37 @@
       "source_sha256": "6f6952f91514dc86257830da93a446c732a1af906f6acd5e5783dc587a29031e"
     },
     {
+      "source": "pstack/skills/reframe/SKILL.md",
+      "target": "skills/reframe/SKILL.md",
+      "edits": [
+        {
+          "old": "disable-model-invocation: true\n",
+          "new": "",
+          "count": 1,
+          "kind": "metadata",
+          "reason": "Explicit invocation is declared in agents/openai.yaml."
+        },
+        {
+          "old": "Use for /reframe.",
+          "new": "Use for $reframe.",
+          "count": 1,
+          "kind": "host",
+          "reason": "Use Codex skill invocation syntax."
+        }
+      ],
+      "source_sha256": "1e2e8a11da838c9169dae6fb71257041cf4e91d58862d1629354648b9bd458f3"
+    },
+    {
       "source": "pstack/skills/setup-pstack/SKILL.md",
       "target": "skills/setup-pstack/SKILL.md",
       "edits": [
+        {
+          "old": "Older defaults put another Gemini model, then `gemini-4-neon-high`, in the panel seat. So in any rule, a `gemini-4-neon-high` entry, or a `gemini-4-*` entry other than `gemini-4-neon-*`, in a panel role (`arena runners`, `arena cross-judge pool`, `interrogate reviewers`) is an old default. Each one becomes `gemini-4-neon-xhigh`. A Gemini 4 Neon entry at any other level is the user's choice and stays. Tell the user which entries you replaced.\n\n",
+          "new": "",
+          "count": 1,
+          "kind": "model",
+          "reason": "The Codex port uses GPT configurations and has no Gemini defaults to migrate."
+        },
         {
           "old": "description: Configure which models pstack uses per role and at what reasoning budget. Detects your available models and writes an always-applied rule that overrides the skill defaults. Use for /setup-pstack, \"configure pstack models\", \"pstack budget\", or changing pstack's model choices.\n",
           "new": "description: Configure which models pstack uses per role and at what reasoning budget. Detects your available models and writes personal JSON configuration that overrides the skill defaults. Use for $setup-pstack, \"configure pstack models\", \"pstack budget\", or changing pstack's model choices.\n",
@@ -2548,7 +2583,7 @@
           "reason": "Apply upstream retirement and budget rules to Codex JSON with separate model and effort fields."
         },
         {
-          "old": "**(b) Apply it.** Build the working table from the skill defaults, and on a re-run keep any role you changed by family, list, or alias (`inherit-parent`, `auto`). Families are the ones Phase A of the **arena** skill defines, so Fable is its own family. Each role has a target effort, which is its default's effort moved by the budget. `large` keeps it, `medium` lowers it one step, and `small` lowers it two steps, on the ladder `xhigh` > `high` > `medium` > `low`. No role runs above `xhigh`, and a target at the bottom of the ladder stays there. Most defaults are at `xhigh`, and each budget label names where those land. Set the effort token of every real slug in the role, panel entries included, to the role's target. The effort token is the last token, or the one before a trailing `fast`. If the result is not a detected slug, use the same family's detected slug with the highest effort at or below the target, else mark the role as needing a choice. `inherit-parent` and `auto` do not change. So `medium` turns `claude-opus-5-5-xhigh-fast` into `claude-opus-5-5-high-fast` and `claude-opus-5-5-high-fast` into `claude-opus-5-5-medium-fast`, and `small` turns them into `claude-opus-5-5-medium-fast` and `claude-opus-5-5-low-fast`. Opus 5.5 always runs its `-fast` slug, so every Opus 5.5 value ends in `-fast`. Fable 5.2 and Gemini have no fast slug, so never write one. Gemini tops out at `high`, so a Gemini entry runs at `high` when its role's target is `xhigh`.\n",
+          "old": "**(b) Apply it.** Build the working table from the skill defaults, and on a re-run keep any role you changed by family, list, or alias (`inherit-parent`, `auto`). Families are the ones Phase A of the **arena** skill defines, so Fable is its own family. Each role has a target effort, which is its default's effort moved by the budget. `large` keeps it, `medium` lowers it one step, and `small` lowers it two steps, on the ladder `xhigh` > `high` > `medium` > `low`. No role runs above `xhigh`, and a target at the bottom of the ladder stays there. Most defaults are at `xhigh`, and each budget label names where those land. Set the effort token of every real slug in the role, panel entries included, to the role's target. The effort token is the last token, or the one before a trailing `fast`. If the result is not a detected slug, use the same family's detected slug with the highest effort at or below the target, else mark the role as needing a choice. `inherit-parent` and `auto` do not change. So `medium` turns `claude-opus-5-5-xhigh-fast` into `claude-opus-5-5-high-fast` and `claude-opus-5-5-high-fast` into `claude-opus-5-5-medium-fast`, and `small` turns them into `claude-opus-5-5-medium-fast` and `claude-opus-5-5-low-fast`. Opus 5.5 always runs its `-fast` slug, so every Opus 5.5 value ends in `-fast`. Fable 5.2 and Gemini have no fast slug, so never write one. Gemini 4 Neon slugs run from `low` to `xhigh` with no `max` or `fast` slug, so its seat runs at `gemini-4-neon-xhigh`, its top slug. A Gemini 4 Neon entry in a panel role takes its own target, `xhigh` moved by the budget, so `large` keeps `gemini-4-neon-xhigh`, `medium` writes `gemini-4-neon-high`, and `small` writes `gemini-4-neon-medium`.\n",
           "new": "**(b) Apply it.** With a new configuration or a change of budget, start each target from its shipped default effort. Keep any model, ordered list, or alias the user chose. For a panel, use the default effort at the same position, and use the last shipped effort for positions beyond the default list. `large` keeps the starting effort, `medium` lowers it one step, and `small` lowers it two steps, on the ladder `xhigh` > `high` > `medium` > `low`. Stop at `low`. Write the target to the separate `reasoning_effort` field for each explicit configuration. If the model does not support the target, choose that model's highest supported effort at or below the target, or mark the role as needing a choice if it has none. For example, a panel with shipped efforts `xhigh` and `high` targets `high` and `medium` on `medium`. On a re-run with the same budget, keep the current role settings from step 2. Leave `inherit-parent` and `auto` unchanged.\n",
           "count": 1,
           "kind": "host",
@@ -2583,7 +2618,7 @@
           "reason": "Apply upstream retirement and budget rules to Codex JSON with separate model and effort fields."
         },
         {
-          "old": "```\n---\ndescription: pstack per-role model choices (overrides skill defaults)\nalwaysApply: true\n---\n# pstack model configuration. One line per role. Delete a line to fall back to the skill default.\n# `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit Task `model` and spawn `generalPurpose`). Alias entries in a panel list still count toward its fan-out.\n# defaults: 3\n# budget: large (xhigh)\nfeature, refactoring: claude-opus-5-5-xhigh-fast\nbug-fix: claude-opus-5-5-xhigh-fast\nperf-issue: claude-opus-5-5-xhigh-fast\nhillclimb: claude-opus-5-5-xhigh-fast\njudgment and prose: claude-opus-5-5-xhigh-fast\narena runners: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-carbon-high\narena cross-judge pool: claude-opus-5-5-high-fast, gemini-4-carbon-high\nswarm workers: claude-opus-5-5-high-fast\ninterrogate reviewers: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-carbon-high\n",
+          "old": "```\n---\ndescription: pstack per-role model choices (overrides skill defaults)\nalwaysApply: true\n---\n# pstack model configuration. One line per role. Delete a line to fall back to the skill default.\n# `inherit-parent` or `auto` as a value: the role runs on the parent chat model (omit Task `model` and spawn `generalPurpose`). Alias entries in a panel list still count toward its fan-out.\n# defaults: 3\n# budget: large (xhigh)\nfeature, refactoring: claude-opus-5-5-xhigh-fast\nbug-fix: claude-opus-5-5-xhigh-fast\nperf-issue: claude-opus-5-5-xhigh-fast\nhillclimb: claude-opus-5-5-xhigh-fast\njudgment and prose: claude-opus-5-5-xhigh-fast\narena runners: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-neon-xhigh\narena cross-judge pool: claude-opus-5-5-high-fast, gemini-4-neon-xhigh\nswarm workers: claude-opus-5-5-high-fast\ninterrogate reviewers: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-neon-xhigh\n",
           "new": "Use the role keys and shipped defaults loaded in step 2. After a budget is chosen, record its label in `budget` and write the mapped role values. Remove a role override to fall back to its shipped default. Scalar objects may override either or both fields. Lists replace the whole ordered list and must be nonempty; each entry is a complete model/effort object or `\"inherit-parent\"` or `\"auto\"`. Alias entries still count toward panel fan-out.\n\nA partial override can look like this after confirming the effort is supported:\n\n```json\n{\n  \"version\": 1,\n  \"budget\": \"medium\",\n  \"roles\": {\n    \"feature_refactoring\": \"inherit-parent\",\n    \"judgment_and_prose\": {\n      \"reasoning_effort\": \"high\"\n    }\n  }\n}\n",
           "count": 1,
           "kind": "host",
@@ -2611,7 +2646,7 @@
           "reason": "Apply upstream retirement and budget rules to Codex JSON with separate model and effort fields."
         }
       ],
-      "source_sha256": "54ff000a23b5c7e2277be11a0ee1d6a2049a64fb1f59027288cf87ffc8759415"
+      "source_sha256": "9347e6a17d41c92fd9d57e689c63d81defbd63df18dbcd5e9858ab03de5994ea"
     },
     {
       "source": "pstack/skills/show-me-your-work/SKILL.md",
