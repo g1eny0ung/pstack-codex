@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `$no-prose` audits agent instructions, replaces enforceable rules with automated checks, and tests whether the remaining prose improves results.
+
+### Changed
+
+- Eval scales to the change, adds control runs and transcript checks, and uses blind judging when automated checks leave the outcome open.
+
 ## [0.10.0] - 2026-11-29
 
 ### Added

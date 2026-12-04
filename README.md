@@ -39,6 +39,7 @@ You can also invoke a focused skill directly:
 | Compare designs | `$architect Compare plausible designs for this module.` |
 | Review a change | `$interrogate Review this diff; report findings without changing code.` |
 | Verify a code property | `$create-formal-verification-skill Check a key property and create a project skill to rerun it.` |
+| Audit agent instructions | `$no-prose Audit this repository's agent instructions and replace enforceable rules with automated checks.` |
 | Improve writing | `$unslop Rewrite this paragraph in plain language.` |
 | Configure models | `$setup-pstack Configure my subagent models.` |
 

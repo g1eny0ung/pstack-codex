@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "upstream_commit": "b7b93c36be9bcc36a74db438e0fd385d660bc559",
+  "upstream_commit": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
   "files": [
     {
       "source": "cursor-team-kit/LICENSE",
@@ -332,6 +332,48 @@
         }
       ],
       "source_sha256": "0fb37221ab2a9159714d38f1528898e82b9758b5750f244bbe2e575bb593a1de"
+    },
+    {
+      "source": "pstack/skills/no-prose/SKILL.md",
+      "target": "skills/no-prose/SKILL.md",
+      "edits": [
+        {
+          "old": "disable-model-invocation: true\n",
+          "new": "",
+          "count": 1,
+          "kind": "metadata",
+          "reason": "Explicit-only invocation is declared in agents/openai.yaml."
+        },
+        {
+          "old": "Use for /no-prose.",
+          "new": "Use for $no-prose.",
+          "count": 1,
+          "kind": "host",
+          "reason": "Use Codex explicit skill syntax."
+        },
+        {
+          "old": "`.cursor/skills/**`,",
+          "new": "`.cursor/skills/**`, `.agents/skills/**`,",
+          "count": 1,
+          "kind": "host",
+          "reason": "Include the Codex project skill directory in the audit."
+        },
+        {
+          "old": "whenever surviving prose remains to justify.\n",
+          "new": "whenever surviving prose remains to justify. Read the [Codex runtime](../poteto-mode/references/codex-runtime.md) for isolated runs and transcript access.\n",
+          "count": 1,
+          "kind": "host",
+          "reason": "Use Codex local subagents, isolation, and conversation history."
+        },
+        {
+          "old": "plus a separate judge model from another vendor, counterbalancing order for pairwise comparisons.",
+          "new": "plus a separate judge with a different model or reasoning effort from the agent running the eval, including after fallback, counterbalancing order for pairwise comparisons. If no eligible judge can run, report that the blind review did not run and leave pruning based on that review pending.",
+          "count": 1,
+          "kind": "model",
+          "reason": "Use the Eval Codex judge selection rule while retaining independent blind review."
+        }
+      ],
+      "source_sha256": "95434ab1187858c5f8025a2186d8dbef1b0791d3ea184e246fc1e6b8bbb8d070"
     },
     {
       "source": "pstack/skills/poteto-help/SKILL.md",
@@ -781,7 +823,7 @@
         {
           "old": "/correct",
           "new": "$correct",
-          "count": 2,
+          "count": 3,
           "kind": "host",
           "reason": "Use Codex explicit skill syntax."
         },
@@ -877,7 +919,7 @@
           "reason": "Use Codex explicit invocation for the selected formal verification maintenance skill."
         },
         {
-          "old": "| Show a PM or designer what the user sees as a chart checked by a TLA+ model, with the shortest path to each state that breaks a rule | [`/statechart`](../statechart/SKILL.md) |\n",
+          "old": "| Show a TLA+ model or a Lean 4 proof as Mermaid charts, with the shortest path to each rule break or unproven gap | [`/statechart`](../statechart/SKILL.md) |\n",
           "new": "",
           "count": 1,
           "kind": "scope",
@@ -896,9 +938,16 @@
           "count": 1,
           "kind": "host",
           "reason": "Use Codex skill invocation syntax."
+        },
+        {
+          "old": "`/no-prose`",
+          "new": "`$no-prose`",
+          "count": 2,
+          "kind": "host",
+          "reason": "Use Codex explicit skill syntax."
         }
       ],
-      "source_sha256": "ea4b36ba83fa7027b9637ad7d926d9a62b4b630a4525304245ae66e1d44c8713"
+      "source_sha256": "6fe8944414549949da1f4ae23935c7b238a24c54a35b77314ce30d1a40614412"
     },
     {
       "source": "pstack/skills/poteto-help/references/prompting.md",
@@ -1120,9 +1169,23 @@
           "count": 1,
           "kind": "host",
           "reason": "Use Codex explicit invocation for the selected formal verification maintenance skill."
+        },
+        {
+          "old": "`/reframe ",
+          "new": "`$reframe ",
+          "count": 1,
+          "kind": "host",
+          "reason": "Use Codex explicit skill syntax."
+        },
+        {
+          "old": "`/no-prose ",
+          "new": "`$no-prose ",
+          "count": 1,
+          "kind": "host",
+          "reason": "Use Codex explicit skill syntax."
         }
       ],
-      "source_sha256": "5323aca73a39a3b607c2bb22cd33551fe893563dfd4b104df838da010e9fc702"
+      "source_sha256": "2ae5ce6cfd8724a23a01e95863768aa30f2128564327a5abb688a336f31727ce"
     },
     {
       "source": "pstack/skills/poteto-mode/SKILL.md",
@@ -1346,13 +1409,6 @@
           "reason": "Arena candidates retain their configured GPT pairs and count."
         },
         {
-          "old": "on a different model family per",
-          "new": "on a different reasoning effort per",
-          "count": 1,
-          "kind": "model",
-          "reason": "Map cross-family judging to the established GPT reasoning-effort rule."
-        },
-        {
           "old": "Read each candidate's local transcript under the active workspace's `agent-transcripts/` directory (the system prompt names this path). Do not glob across `~/.cursor/projects/*/`.",
           "new": "Read each candidate's local transcript with `node \"$POTETO_SKILL_ROOT/scripts/read-thread.mjs\" --thread-id <known-candidate-thread-id>`, per `../references/codex-runtime.md`. Do not scan unrelated conversations.",
           "count": 1,
@@ -1374,14 +1430,14 @@
           "reason": "Map dispatch-only work to the Codex worker model at the same reasoning level."
         },
         {
-          "old": "5. **Spawn one blinded judge** on a different reasoning effort per the **arena** skill's Phase C. Judge sees outputs by sanitized label and the rubric, never a model name.\n",
-          "new": "5. **Spawn one blinded judge** per the **arena** skill's Phase C. Require a different model or reasoning effort from the agent running the eval, including after fallback. If no eligible judge can run, report that the blind review did not run. Judge sees outputs by sanitized label and the rubric, never a model name.\n",
+          "old": "from a vendor other than yours, per the **arena** skill's Phase C (skip the judge when deterministic checks decide the outcome).",
+          "new": "per the **arena** skill's Phase C (skip the judge when deterministic checks decide the outcome). Require a different model or reasoning effort from the agent running the eval, including after fallback. If no eligible judge can run, report that the blind review did not run.",
           "count": 1,
           "kind": "host",
           "reason": "Preserve Eval's required judge difference when using the Codex Arena selection rules."
         }
       ],
-      "source_sha256": "369bfda8bf305fb57bf4cabada7862c41dc21f1dc0ad7993cfcd29d0a4d99a68"
+      "source_sha256": "196940939bf05151705705e333ef73e12beabe8c362f4a4593aa69fe6705cb9f"
     },
     {
       "source": "pstack/skills/poteto-mode/playbooks/feature.md",
