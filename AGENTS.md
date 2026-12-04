@@ -1,6 +1,6 @@
 # Working in this repository
 
-This file guides AI agents editing pstack-codex. Read [README.md](README.md) for user-facing behavior and [UPSTREAM.md](UPSTREAM.md) before changing porting rules or synchronizing upstream content.
+Read [README.md](README.md) for user-facing behavior.
 
 ## Find the source
 
@@ -21,18 +21,15 @@ Edit source files in this checkout. Keep personal configuration and task artifac
 
 ## Preserve the port's behavior
 
-- Keep skills explicitly invoked through `agents/openai.yaml`. Invoking `poteto-mode` applies its workflow to the current task only.
-- Use the host's available local subagent tools. Preserve the exclusions in `UPSTREAM.md`, including cloud orchestration.
+- Keep upstream mappings and synchronization rules in [UPSTREAM.md](UPSTREAM.md). Follow its [exclusions](UPSTREAM.md#exclusions), [user-decision gate](UPSTREAM.md#check-and-prepare), and [copy and adaptation checks](UPSTREAM.md#verify-the-copy-and-adaptations) when changing porting rules or adaptations, or synchronizing upstream.
+- Follow the [Codex runtime](plugins/pstack-codex/skills/poteto-mode/references/codex-runtime.md) for explicit skill invocation, local subagents, and other runtime conventions. Update dependent instructions when changing that contract.
 - Keep model and reasoning effort as separate configuration fields. Preserve default roles unless the task changes them. Keep personal overrides outside the plugin and do not change the main chat's model.
 - Resolve plugin paths relative to their files. Do not add personal paths, accounts, or credentials.
 - Preserve license notices and source attribution.
-- For runtime conventions, use [codex-runtime.md](plugins/pstack-codex/skills/poteto-mode/references/codex-runtime.md). Update dependent instructions when changing that contract.
 
 ## Write for the reader
 
 - Keep README focused on installation, use, configuration, requirements, and removal.
-- Keep this file focused on instructions for AI agents modifying the repository.
-- Keep upstream mappings and synchronization rules in `UPSTREAM.md`. Link to existing rules instead of duplicating them.
 - Add documentation under `docs/` only for durable information needed to use or maintain the project. Put temporary plans, debug logs, and task validation records in ignored `.work/` or the task's external runtime directory.
 - Remove obsolete content from `.work/` after each release.
 - Follow [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/). In [CHANGELOG.md](CHANGELOG.md), group notable user-visible changes by type under `Unreleased`. Keep each entry short and combine related fixes. Describe the user-visible effect and any required upgrade steps. Use `Fixed` for bug fixes. Omit internal work and routine documentation edits.
@@ -60,9 +57,9 @@ Upstream maintenance commands require Python 3, Bash, and Git. For upstream trac
 
 When PR helper source or dependencies change, run `bash scripts/release/build.sh` and include the generated `plugins/pstack-codex/skills/poteto-mode/scripts/dist/watch-pr.mjs` and any changed dependency license notice. Do not edit the generated bundle by hand.
 
-For packaging changes, run `bash scripts/release/package.test.sh`, then run `bash scripts/release/package.sh` and inspect the ZIP contents. The script packages the existing bundle into `dist/pstack-codex-<version>.zip`; build first if the bundle is missing or stale. When adding or removing packaged files, update the input list in `scripts/release/package.sh`.
+For packaging changes, run `bash scripts/release/package.test.sh` to build and verify a ZIP in a temporary directory. The packager discovers skill files, invocation metadata, and content under `references/`, `playbooks/`, and `assets/` automatically. Update the explicit file lists in the packager and test when a fixed input is added or removed.
 
-For upstream synchronization or port-fidelity changes, follow the [upstream process](UPSTREAM.md#check-and-prepare), including its user-decision gate, and the [copy and adaptation checks](UPSTREAM.md#verify-the-copy-and-adaptations).
+To produce a release ZIP, build `watch-pr.mjs` first if it is missing or stale, then run `bash scripts/release/package.sh`. The script replaces any existing `dist/pstack-codex-<version>.zip` for that version.
 
 ## Commit messages
 
