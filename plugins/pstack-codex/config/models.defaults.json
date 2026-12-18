@@ -2,19 +2,19 @@
   "version": 1,
   "roles": {
     "feature_refactoring": {
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6.3-astra",
       "reasoning_effort": "high"
     },
     "bug_fix": {
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6.3-astra",
       "reasoning_effort": "high"
     },
     "perf_issue": {
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6.3-astra",
       "reasoning_effort": "high"
     },
     "hillclimb": {
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6.3-astra",
       "reasoning_effort": "high"
     },
     "judgment_and_prose": {
@@ -23,35 +23,35 @@
     },
     "arena_runners": [
       {
-        "model": "gpt-6.2-astra",
+        "model": "gpt-6.3-astra",
         "reasoning_effort": "xhigh"
       },
       {
-        "model": "gpt-6.2-astra",
+        "model": "gpt-6.3-astra",
         "reasoning_effort": "high"
       }
     ],
     "arena_cross_judge_pool": [
       {
-        "model": "gpt-6.2-astra",
+        "model": "gpt-6.3-astra",
         "reasoning_effort": "xhigh"
       },
       {
-        "model": "gpt-6.2-astra",
+        "model": "gpt-6.3-astra",
         "reasoning_effort": "high"
       }
     ],
     "swarm_workers": {
-      "model": "gpt-6.2-astra",
+      "model": "gpt-6.3-astra",
       "reasoning_effort": "high"
     },
     "interrogate_reviewers": [
       {
-        "model": "gpt-6.2-astra",
+        "model": "gpt-6.3-astra",
         "reasoning_effort": "xhigh"
       },
       {
-        "model": "gpt-6.2-astra",
+        "model": "gpt-6.3-astra",
         "reasoning_effort": "high"
       }
     ]
